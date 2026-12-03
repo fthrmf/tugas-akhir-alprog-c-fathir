@@ -524,3 +524,8 @@ void muatAwalRanglis(struct Materi arr[], int *jumlah) {
         (*jumlah)++;
     }
 }
+void bersihkanBuffer(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+    }
+}
