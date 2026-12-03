@@ -572,3 +572,32 @@ void tampilkanSemuaTugas(struct Tugas semuaTugas[], int jumlahTugas, const char 
 
     tampilkanRekapPrioritas(semuaTugas, jumlahTugas);
 }
+void urutkanTugas(struct Tugas semuaTugas[], int jumlahTugas, int modeUrut) {
+    struct Tugas temp;
+
+    for (int i = 0; i < jumlahTugas - 1; i++) {
+        for (int j = 0; j < jumlahTugas - 1 - i; j++) {
+            int perluTukar = 0;
+
+            if (modeUrut == 1) {
+                if (semuaTugas[j].skor < semuaTugas[j + 1].skor) {
+                    perluTukar = 1;
+                }
+            } else if (modeUrut == 2) {
+                if (semuaTugas[j].tingkatKesulitan < semuaTugas[j + 1].tingkatKesulitan) {
+                    perluTukar = 1;
+                }
+            } else if (modeUrut == 3) {
+                if (semuaTugas[j].dl > semuaTugas[j + 1].dl) {
+                    perluTukar = 1;
+                }
+            }
+
+            if (perluTukar == 1) {
+                temp = semuaTugas[j];
+                semuaTugas[j] = semuaTugas[j + 1];
+                semuaTugas[j + 1] = temp;
+            }
+        }
+    }
+}
