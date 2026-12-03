@@ -655,3 +655,35 @@ int hitungSkor(int tingkatKesulitan, int hari) {
     int y = tingkatKesulitan + x;
     return y;
 }
+void tampilkanRekapPrioritas(struct Tugas semuaTugas[], int jumlahTugas) {
+    int totalSkor = 0;
+    int jumlahUtama = 0;
+    int jumlahSedang = 0;
+    int jumlahSantai = 0;
+    int jumlahMendesak = 0;
+
+    for (int i = 0; i < jumlahTugas; i++) {
+        totalSkor += semuaTugas[i].skor;
+
+        if (semuaTugas[i].skor >= 8) {
+            jumlahUtama++;
+        } else if (semuaTugas[i].skor >= 5) {
+            jumlahSedang++;
+        } else {
+            jumlahSantai++;
+        }
+
+        if (semuaTugas[i].dl <= 2) {
+            jumlahMendesak++;
+        }
+    }
+
+    double rataRataSkor = (jumlahTugas > 0) ? (double)totalSkor / jumlahTugas : 0.0;
+
+    printf("\n--- REKAP PRIORITAS TUGAS ---\n");
+    printf("Rata-rata skor        : %.2f\n", rataRataSkor);
+    printf("Prioritas Utama (>=8) : %d tugas\n", jumlahUtama);
+    printf("Prioritas Sedang (5-7): %d tugas\n", jumlahSedang);
+    printf("Prioritas Santai (<5) : %d tugas\n", jumlahSantai);
+    printf("Deadline <= 2 hari    : %d tugas\n", jumlahMendesak);
+}
