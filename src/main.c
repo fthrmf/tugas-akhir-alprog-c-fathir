@@ -500,3 +500,15 @@ void muatAwalPai(struct Materi arr[], int *jumlah) {
         (*jumlah)++;
     }
 }
+void muatAwalPp(struct Materi arr[], int *jumlah) {
+    struct Materi awal[2] = {
+        {"Pancasila sebagai Dasar Negara", 2, 5, 0},
+        {"Konstitusi dan Hak Warga Negara", 3, 3, 0}
+    };
+
+    for (int i = 0; i < 2; i++) {
+        awal[i].skor = hitungSkor(awal[i].tingkatKesulitan, awal[i].sisaHariUjian);
+        arr[*jumlah] = awal[i];
+        (*jumlah)++;
+    }
+}
