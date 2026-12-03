@@ -448,3 +448,19 @@ int main(void) {
 
     return 0;
 }
+
+void muatDataAwalTugas(struct Tugas semuaTugas[], int *jumlahTugas) {
+    struct Tugas awal[5] = {
+        {"Laporan Praktikum Alpro", 4, 2, 0},
+        {"Latihan Pointer dan Struct", 3, 5, 0},
+        {"Revisi Flowchart Tugas Akhir", 5, 1, 0},
+        {"Ringkasan Materi Sorting", 2, 6, 0},
+        {"Persiapan Demo Program", 4, 3, 0}
+    };
+
+    for (int i = 0; i < 5; i++) {
+        awal[i].skor = hitungSkor(awal[i].tingkatKesulitan, awal[i].dl);
+        semuaTugas[*jumlahTugas] = awal[i];
+        (*jumlahTugas)++;
+    }
+}
