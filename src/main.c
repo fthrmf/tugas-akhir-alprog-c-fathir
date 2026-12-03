@@ -650,3 +650,8 @@ void urutkanMateri(struct Materi arr[], int jumlah, int modeUrut) {
         }
     }
 }
+int hitungSkor(int tingkatKesulitan, int hari) {
+    int x = 7 - hari;
+    int y = tingkatKesulitan + x;
+    return y;
+}
