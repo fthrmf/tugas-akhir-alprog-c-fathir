@@ -476,3 +476,15 @@ void muatAwalAlpro(struct Materi arr[], int *jumlah) {
         (*jumlah)++;
     }
 }
+void muatAwalMattek(struct Materi arr[], int *jumlah) {
+    struct Materi awal[2] = {
+        {"Logika Proposisi dan Himpunan", 4, 2, 0},
+        {"Relasi, Fungsi, dan Graf", 3, 5, 0}
+    };
+
+    for (int i = 0; i < 2; i++) {
+        awal[i].skor = hitungSkor(awal[i].tingkatKesulitan, awal[i].sisaHariUjian);
+        arr[*jumlah] = awal[i];
+        (*jumlah)++;
+    }
+}
