@@ -529,3 +529,23 @@ void bersihkanBuffer(void) {
     while ((c = getchar()) != '\n' && c != EOF) {
     }
 }
+int tambahSatuTugas(struct Tugas semuaTugas[], int *jumlahTugas, int nomorUrut, int tingkatKesulitan, int dl) {
+    struct Tugas baru;
+
+    if (*jumlahTugas >= 20) {
+        return 0;
+    }
+
+    printf("Judul tugas ke-%d: ", nomorUrut);
+    scanf(" %99[^\n]", baru.judul);
+    bersihkanBuffer();
+
+    baru.tingkatKesulitan = tingkatKesulitan;
+    baru.dl = dl;
+    baru.skor = hitungSkor(tingkatKesulitan, dl);
+
+    semuaTugas[*jumlahTugas] = baru;
+    (*jumlahTugas)++;
+
+    return 1;
+}
