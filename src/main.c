@@ -512,3 +512,15 @@ void muatAwalPp(struct Materi arr[], int *jumlah) {
         (*jumlah)++;
     }
 }
+void muatAwalRanglis(struct Materi arr[], int *jumlah) {
+    struct Materi awal[2] = {
+        {"Hukum Kirchoff dan Analisis Nodal", 5, 1, 0},
+        {"Rangkaian Seri-Paralel dan Teorema Thevenin", 4, 3, 0}
+    };
+
+    for (int i = 0; i < 2; i++) {
+        awal[i].skor = hitungSkor(awal[i].tingkatKesulitan, awal[i].sisaHariUjian);
+        arr[*jumlah] = awal[i];
+        (*jumlah)++;
+    }
+}
