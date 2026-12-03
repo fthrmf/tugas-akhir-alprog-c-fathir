@@ -1,0 +1,450 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Tugas {
+    char judul[100];
+    int tingkatKesulitan;
+    int dl;
+    int skor;
+};
+
+struct Materi {
+    char topik[100];
+    int tingkatKesulitan;
+    int sisaHariUjian;
+    int skor;
+};
+
+void muatDataAwalTugas(struct Tugas semuaTugas[], int *jumlahTugas);
+void muatAwalAlpro(struct Materi arr[], int *jumlah);
+void muatAwalMattek(struct Materi arr[], int *jumlah);
+void muatAwalPai(struct Materi arr[], int *jumlah);
+void muatAwalPp(struct Materi arr[], int *jumlah);
+void muatAwalRanglis(struct Materi arr[], int *jumlah);
+void bersihkanBuffer(void);
+int tambahSatuTugas(struct Tugas semuaTugas[], int *jumlahTugas, int nomorUrut, int tingkatKesulitan, int dl);
+void tampilkanSemuaTugas(struct Tugas semuaTugas[], int jumlahTugas, const char *judulDaftar);
+void urutkanTugas(struct Tugas semuaTugas[], int jumlahTugas, int modeUrut);
+int tambahSatuMateri(struct Materi arr[], int *jumlah, int nomorUrut, int tingkatKesulitan, int sisaHariUjian);
+void tampilkanSemuaMateri(struct Materi arr[], int jumlah, const char *judulDaftar);
+void urutkanMateri(struct Materi arr[], int jumlah, int modeUrut);
+int hitungSkor(int tingkatKesulitan, int hari);
+void tampilkanRekapPrioritas(struct Tugas semuaTugas[], int jumlahTugas);
+void tampilkanRekapMateri(struct Materi arr[], int jumlah);
+
+int main(void) {
+    struct Tugas semuaTugas[20];
+    int jumlahTugas = 0;
+
+    struct Materi materiAlpro[20];
+    int jumlahAlpro = 0;
+
+    struct Materi materiMattek[20];
+    int jumlahMattek = 0;
+
+    struct Materi materiPai[20];
+    int jumlahPai = 0;
+
+    struct Materi materiPp[20];
+    int jumlahPp = 0;
+
+    struct Materi materiRanglis[20];
+    int jumlahRanglis = 0;
+
+    int kegiatan;
+    int kembaliUtama;
+
+    muatDataAwalTugas(semuaTugas, &jumlahTugas);
+    muatAwalAlpro(materiAlpro, &jumlahAlpro);
+    muatAwalMattek(materiMattek, &jumlahMattek);
+    muatAwalPai(materiPai, &jumlahPai);
+    muatAwalPp(materiPp, &jumlahPp);
+    muatAwalRanglis(materiRanglis, &jumlahRanglis);
+
+    do {
+        kembaliUtama = 0;
+        printf("\nApa yang ingin dilakukan:\n1) TUGAS\n2) BELAJAR\n0) KELUAR\n");
+
+        if (scanf("%d", &kegiatan) != 1) {
+            bersihkanBuffer();
+            printf("Harap masukkan angka!\n");
+            kembaliUtama = 1;
+        } else {
+            bersihkanBuffer();
+
+            if (kegiatan == 1) {
+                int kam;
+                int kembaliTugas;
+
+                do {
+                    kembaliTugas = 0;
+                    printf("\n1) Menambahkan tugas\n2) Mengerjakan tugas-tugas\n0) Kembali ke menu utama\n");
+
+                    if (scanf("%d", &kam) != 1) {
+                        bersihkanBuffer();
+                        printf("Harap masukkan angka!\n");
+                        kembaliTugas = 1;
+                    } else {
+                        bersihkanBuffer();
+
+                        if (kam == 1) {
+                            int tambahBanyak;
+                            printf("Berapa tugas baru yang ingin ditambahkan? (0 untuk batal/kembali): ");
+
+                            if (scanf("%d", &tambahBanyak) != 1) {
+                                bersihkanBuffer();
+                                printf("Harap masukkan angka!\n");
+                                kembaliTugas = 1;
+                            } else {
+                                bersihkanBuffer();
+
+                                if (tambahBanyak < 0) {
+                                    printf("Jumlah tugas tidak boleh negatif.\n");
+                                    kembaliTugas = 1;
+                                } else if (tambahBanyak > 0) {
+                                    for (int k = 0; k < tambahBanyak; k++) {
+                                        int tingkatKesulitan, dl, status;
+                                        int inputAngkaValid = 1;
+
+                                        printf("\n--- Input Tugas ke-%d ---\n", k + 1);
+                                        printf("Masukkan tingkat kesulitan (1-5): ");
+                                        if (scanf("%d", &tingkatKesulitan) != 1) {
+                                            bersihkanBuffer();
+                                            printf("Harap masukkan angka untuk tingkat kesulitan!\n");
+                                            inputAngkaValid = 0;
+                                        } else {
+                                            bersihkanBuffer();
+                                        }
+
+                                        if (inputAngkaValid == 1) {
+                                            printf("Masukkan deadline tugas (sisa hari, >= 0): ");
+                                            if (scanf("%d", &dl) != 1) {
+                                                bersihkanBuffer();
+                                                printf("Harap masukkan angka untuk deadline!\n");
+                                                inputAngkaValid = 0;
+                                            } else {
+                                                bersihkanBuffer();
+                                            }
+                                        }
+
+                                        if (inputAngkaValid == 1) {
+                                            if (tingkatKesulitan < 1 || tingkatKesulitan > 5 || dl < 0) {
+                                                printf("Input tidak valid! Kesulitan harus 1-5 dan deadline tidak boleh negatif.\n");
+                                            } else {
+                                                status = tambahSatuTugas(semuaTugas, &jumlahTugas, k + 1, tingkatKesulitan, dl);
+                                                if (status == 0) {
+                                                    printf("Kapasitas penuh! Maksimal 20 tugas.\n");
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    tampilkanSemuaTugas(semuaTugas, jumlahTugas, "DAFTAR SEMUA TUGAS");
+                                }
+
+                                if (kembaliTugas == 0) {
+                                    int respon;
+                                    printf("\nKembali ke menu TUGAS? (1 = Ya, 0 = Kembali ke menu utama): ");
+                                    if (scanf("%d", &respon) != 1) {
+                                        bersihkanBuffer();
+                                        printf("Harap masukkan angka! Kembali ke menu TUGAS.\n");
+                                        kembaliTugas = 1;
+                                    } else {
+                                        bersihkanBuffer();
+                                        if (respon == 1) {
+                                            kembaliTugas = 1;
+                                        } else if (respon == 0) {
+                                            kembaliUtama = 1;
+                                        } else {
+                                            printf("Pilihan tidak valid. Kembali ke menu TUGAS.\n");
+                                            kembaliTugas = 1;
+                                        }
+                                    }
+                                }
+                            }
+                        } else if (kam == 2) {
+                            if (jumlahTugas == 0) {
+                                printf("Belum ada tugas tersimpan.\n");
+                                kembaliTugas = 1;
+                            } else {
+                                int modeUrut;
+                                printf("Pilih urutan tampilan tugas:\n");
+                                printf("1) Skor besar ke kecil\n");
+                                printf("2) Tingkat kesulitan besar ke kecil\n");
+                                printf("3) Deadline kecil ke besar\n");
+                                printf("0) Kembali\n");
+
+                                if (scanf("%d", &modeUrut) != 1) {
+                                    bersihkanBuffer();
+                                    printf("Harap masukkan angka!\n");
+                                    kembaliTugas = 1;
+                                } else {
+                                    bersihkanBuffer();
+
+                                    if (modeUrut == 1) {
+                                        urutkanTugas(semuaTugas, jumlahTugas, 1);
+                                        tampilkanSemuaTugas(semuaTugas, jumlahTugas, "URUTAN: SKOR BESAR KE KECIL");
+                                    } else if (modeUrut == 2) {
+                                        urutkanTugas(semuaTugas, jumlahTugas, 2);
+                                        tampilkanSemuaTugas(semuaTugas, jumlahTugas, "URUTAN: KESULITAN BESAR KE KECIL");
+                                    } else if (modeUrut == 3) {
+                                        urutkanTugas(semuaTugas, jumlahTugas, 3);
+                                        tampilkanSemuaTugas(semuaTugas, jumlahTugas, "URUTAN: DEADLINE KECIL KE BESAR");
+                                    } else if (modeUrut == 0) {
+                                        kembaliTugas = 1;
+                                    } else {
+                                        printf("Pilihan urutan tidak valid.\n");
+                                        kembaliTugas = 1;
+                                    }
+                                }
+                            }
+
+                            if (kembaliTugas == 0) {
+                                int respon;
+                                printf("\nKembali ke menu TUGAS? (1 = Ya, 0 = Kembali ke menu utama): ");
+                                if (scanf("%d", &respon) != 1) {
+                                    bersihkanBuffer();
+                                    printf("Harap masukkan angka! Kembali ke menu TUGAS.\n");
+                                    kembaliTugas = 1;
+                                } else {
+                                    bersihkanBuffer();
+                                    if (respon == 1) {
+                                        kembaliTugas = 1;
+                                    } else if (respon == 0) {
+                                        kembaliUtama = 1;
+                                    } else {
+                                        printf("Pilihan tidak valid. Kembali ke menu TUGAS.\n");
+                                        kembaliTugas = 1;
+                                    }
+                                }
+                            }
+                        } else if (kam == 0) {
+                            kembaliUtama = 1;
+                        } else {
+                            printf("Pilihan tidak valid.\n");
+                            kembaliTugas = 1;
+                        }
+                    }
+                } while (kembaliTugas == 1);
+            } else if (kegiatan == 2) {
+                int pilihMatkul;
+                int kembaliPilihMatkul;
+
+                do {
+                    kembaliPilihMatkul = 0;
+                    printf("\nPilih mata kuliah:\n");
+                    printf("1) Alpro\n");
+                    printf("2) Mattek\n");
+                    printf("3) PAI\n");
+                    printf("4) PP\n");
+                    printf("5) Ranglis\n");
+                    printf("0) Kembali ke menu utama\n");
+
+                    if (scanf("%d", &pilihMatkul) != 1) {
+                        bersihkanBuffer();
+                        printf("Harap masukkan angka!\n");
+                        kembaliPilihMatkul = 1;
+                    } else {
+                        bersihkanBuffer();
+
+                        if (pilihMatkul >= 1 && pilihMatkul <= 5) {
+                            struct Materi *arrAktif;
+                            int *jumlahAktif;
+                            const char *namaMatkul;
+
+                            if (pilihMatkul == 1) {
+                                arrAktif = materiAlpro;
+                                jumlahAktif = &jumlahAlpro;
+                                namaMatkul = "Alpro";
+                            } else if (pilihMatkul == 2) {
+                                arrAktif = materiMattek;
+                                jumlahAktif = &jumlahMattek;
+                                namaMatkul = "Mattek";
+                            } else if (pilihMatkul == 3) {
+                                arrAktif = materiPai;
+                                jumlahAktif = &jumlahPai;
+                                namaMatkul = "PAI";
+                            } else if (pilihMatkul == 4) {
+                                arrAktif = materiPp;
+                                jumlahAktif = &jumlahPp;
+                                namaMatkul = "PP";
+                            } else {
+                                arrAktif = materiRanglis;
+                                jumlahAktif = &jumlahRanglis;
+                                namaMatkul = "Ranglis";
+                            }
+
+                            int aksiBelajar;
+                            int kembaliMatkul;
+
+                            do {
+                                kembaliMatkul = 0;
+                                printf("\n[%s]\n1) Menambahkan materi\n2) Belajar / mengulas materi\n0) Kembali ke pilih mata kuliah\n", namaMatkul);
+
+                                if (scanf("%d", &aksiBelajar) != 1) {
+                                    bersihkanBuffer();
+                                    printf("Harap masukkan angka!\n");
+                                    kembaliMatkul = 1;
+                                } else {
+                                    bersihkanBuffer();
+
+                                    if (aksiBelajar == 1) {
+                                        int tambahBanyak;
+                                        printf("Berapa materi baru yang ingin ditambahkan? (0 untuk batal/kembali): ");
+
+                                        if (scanf("%d", &tambahBanyak) != 1) {
+                                            bersihkanBuffer();
+                                            printf("Harap masukkan angka!\n");
+                                            kembaliMatkul = 1;
+                                        } else {
+                                            bersihkanBuffer();
+
+                                            if (tambahBanyak < 0) {
+                                                printf("Jumlah materi tidak boleh negatif.\n");
+                                                kembaliMatkul = 1;
+                                            } else if (tambahBanyak > 0) {
+                                                for (int k = 0; k < tambahBanyak; k++) {
+                                                    int tingkatKesulitan, sisaHari, status;
+                                                    int inputAngkaValid = 1;
+
+                                                    printf("\n--- Input Materi %s ke-%d ---\n", namaMatkul, k + 1);
+                                                    printf("Masukkan tingkat kesulitan (1-5): ");
+                                                    if (scanf("%d", &tingkatKesulitan) != 1) {
+                                                        bersihkanBuffer();
+                                                        printf("Harap masukkan angka untuk tingkat kesulitan!\n");
+                                                        inputAngkaValid = 0;
+                                                    } else {
+                                                        bersihkanBuffer();
+                                                    }
+
+                                                    if (inputAngkaValid == 1) {
+                                                        printf("Masukkan sisa hari target/ujian (>= 0): ");
+                                                        if (scanf("%d", &sisaHari) != 1) {
+                                                            bersihkanBuffer();
+                                                            printf("Harap masukkan angka untuk sisa hari!\n");
+                                                            inputAngkaValid = 0;
+                                                        } else {
+                                                            bersihkanBuffer();
+                                                        }
+                                                    }
+
+                                                    if (inputAngkaValid == 1) {
+                                                        if (tingkatKesulitan < 1 || tingkatKesulitan > 5 || sisaHari < 0) {
+                                                            printf("Input tidak valid! Kesulitan harus 1-5 dan sisa hari tidak boleh negatif.\n");
+                                                        } else {
+                                                            status = tambahSatuMateri(arrAktif, jumlahAktif, k + 1, tingkatKesulitan, sisaHari);
+                                                            if (status == 0) {
+                                                                printf("Kapasitas penuh! Maksimal 20 materi per mata kuliah.\n");
+                                                                break;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                tampilkanSemuaMateri(arrAktif, *jumlahAktif, namaMatkul);
+                                            }
+
+                                            if (kembaliMatkul == 0) {
+                                                int respon;
+                                                printf("\nKembali ke menu %s? (1 = Ya, 0 = Kembali ke pilih matkul): ", namaMatkul);
+                                                if (scanf("%d", &respon) != 1) {
+                                                    bersihkanBuffer();
+                                                    printf("Harap masukkan angka! Kembali ke menu %s.\n", namaMatkul);
+                                                    kembaliMatkul = 1;
+                                                } else {
+                                                    bersihkanBuffer();
+                                                    if (respon == 1) {
+                                                        kembaliMatkul = 1;
+                                                    } else if (respon == 0) {
+                                                        kembaliPilihMatkul = 1;
+                                                    } else {
+                                                        printf("Pilihan tidak valid. Kembali ke menu %s.\n", namaMatkul);
+                                                        kembaliMatkul = 1;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    } else if (aksiBelajar == 2) {
+                                        if (*jumlahAktif == 0) {
+                                            printf("Belum ada materi tersimpan untuk %s.\n", namaMatkul);
+                                            kembaliMatkul = 1;
+                                        } else {
+                                            int modeUrut;
+                                            printf("Pilih urutan belajar materi (%s):\n", namaMatkul);
+                                            printf("1) Skor besar ke kecil\n");
+                                            printf("2) Tingkat kesulitan besar ke kecil\n");
+                                            printf("3) Sisa hari kecil ke besar\n");
+                                            printf("0) Kembali\n");
+
+                                            if (scanf("%d", &modeUrut) != 1) {
+                                                bersihkanBuffer();
+                                                printf("Harap masukkan angka!\n");
+                                                kembaliMatkul = 1;
+                                            } else {
+                                                bersihkanBuffer();
+
+                                                if (modeUrut == 1) {
+                                                    urutkanMateri(arrAktif, *jumlahAktif, 1);
+                                                    tampilkanSemuaMateri(arrAktif, *jumlahAktif, namaMatkul);
+                                                } else if (modeUrut == 2) {
+                                                    urutkanMateri(arrAktif, *jumlahAktif, 2);
+                                                    tampilkanSemuaMateri(arrAktif, *jumlahAktif, namaMatkul);
+                                                } else if (modeUrut == 3) {
+                                                    urutkanMateri(arrAktif, *jumlahAktif, 3);
+                                                    tampilkanSemuaMateri(arrAktif, *jumlahAktif, namaMatkul);
+                                                } else if (modeUrut == 0) {
+                                                    kembaliMatkul = 1;
+                                                } else {
+                                                    printf("Pilihan urutan tidak valid.\n");
+                                                    kembaliMatkul = 1;
+                                                }
+                                            }
+                                        }
+
+                                        if (kembaliMatkul == 0) {
+                                            int respon;
+                                            printf("\nKembali ke menu %s? (1 = Ya, 0 = Kembali ke pilih matkul): ", namaMatkul);
+                                            if (scanf("%d", &respon) != 1) {
+                                                bersihkanBuffer();
+                                                printf("Harap masukkan angka! Kembali ke menu %s.\n", namaMatkul);
+                                                kembaliMatkul = 1;
+                                            } else {
+                                                bersihkanBuffer();
+                                                if (respon == 1) {
+                                                    kembaliMatkul = 1;
+                                                } else if (respon == 0) {
+                                                    kembaliPilihMatkul = 1;
+                                                } else {
+                                                    printf("Pilihan tidak valid. Kembali ke menu %s.\n", namaMatkul);
+                                                    kembaliMatkul = 1;
+                                                }
+                                            }
+                                        }
+                                    } else if (aksiBelajar == 0) {
+                                        kembaliPilihMatkul = 1;
+                                    } else {
+                                        printf("Pilihan tidak valid.\n");
+                                        kembaliMatkul = 1;
+                                    }
+                                }
+                            } while (kembaliMatkul == 1);
+                        } else if (pilihMatkul == 0) {
+                            kembaliUtama = 1;
+                        } else {
+                            printf("Pilihan mata kuliah tidak valid.\n");
+                            kembaliPilihMatkul = 1;
+                        }
+                    }
+                } while (kembaliPilihMatkul == 1);
+            } else if (kegiatan == 0) {
+                printf("Keluar dari program.\n");
+            } else {
+                printf("Pilihan tidak valid.\n");
+                kembaliUtama = 1;
+            }
+        }
+    } while (kembaliUtama == 1);
+
+    return 0;
+}
