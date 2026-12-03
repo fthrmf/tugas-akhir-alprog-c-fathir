@@ -621,3 +621,32 @@ int tambahSatuMateri(struct Materi arr[], int *jumlah, int nomorUrut, int tingka
 
     return 1;
 }
+void urutkanMateri(struct Materi arr[], int jumlah, int modeUrut) {
+    struct Materi temp;
+
+    for (int i = 0; i < jumlah - 1; i++) {
+        for (int j = 0; j < jumlah - 1 - i; j++) {
+            int perluTukar = 0;
+
+            if (modeUrut == 1) {
+                if (arr[j].skor < arr[j + 1].skor) {
+                    perluTukar = 1;
+                }
+            } else if (modeUrut == 2) {
+                if (arr[j].tingkatKesulitan < arr[j + 1].tingkatKesulitan) {
+                    perluTukar = 1;
+                }
+            } else if (modeUrut == 3) {
+                if (arr[j].sisaHariUjian > arr[j + 1].sisaHariUjian) {
+                    perluTukar = 1;
+                }
+            }
+
+            if (perluTukar == 1) {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
