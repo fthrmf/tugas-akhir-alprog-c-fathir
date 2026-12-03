@@ -549,3 +549,26 @@ int tambahSatuTugas(struct Tugas semuaTugas[], int *jumlahTugas, int nomorUrut, 
 
     return 1;
 }
+void tampilkanSemuaTugas(struct Tugas semuaTugas[], int jumlahTugas, const char *judulDaftar) {
+    printf("\n=== %s (%d item) ===\n", judulDaftar, jumlahTugas);
+    for (int i = 0; i < jumlahTugas; i++) {
+        const char *labelPrioritas;
+        if (semuaTugas[i].skor >= 8) {
+            labelPrioritas = "Prioritas Utama";
+        } else if (semuaTugas[i].skor >= 5) {
+            labelPrioritas = "Sedang";
+        } else {
+            labelPrioritas = "Santai";
+        }
+
+        printf("%d. %s | Skor: %d (%s) | Kesulitan: %d | Deadline: %d hari\n",
+               i + 1,
+               semuaTugas[i].judul,
+               semuaTugas[i].skor,
+               labelPrioritas,
+               semuaTugas[i].tingkatKesulitan,
+               semuaTugas[i].dl);
+    }
+
+    tampilkanRekapPrioritas(semuaTugas, jumlahTugas);
+}
