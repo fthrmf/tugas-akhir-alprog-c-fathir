@@ -601,3 +601,23 @@ void urutkanTugas(struct Tugas semuaTugas[], int jumlahTugas, int modeUrut) {
         }
     }
 }
+int tambahSatuMateri(struct Materi arr[], int *jumlah, int nomorUrut, int tingkatKesulitan, int sisaHariUjian) {
+    struct Materi baru;
+
+    if (*jumlah >= 20) {
+        return 0;
+    }
+
+    printf("Topik materi ke-%d: ", nomorUrut);
+    scanf(" %99[^\n]", baru.topik);
+    bersihkanBuffer();
+
+    baru.tingkatKesulitan = tingkatKesulitan;
+    baru.sisaHariUjian = sisaHariUjian;
+    baru.skor = hitungSkor(tingkatKesulitan, sisaHariUjian);
+
+    arr[*jumlah] = baru;
+    (*jumlah)++;
+
+    return 1;
+}
