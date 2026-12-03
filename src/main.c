@@ -742,3 +742,35 @@ void tampilkanSemuaMateri(struct Materi arr[], int jumlah, const char *judulDaft
 
     tampilkanRekapMateri(arr, jumlah);
 }
+void cariTugas(struct Tugas semuaTugas[], int jumlahTugas, const char *kataKunci) {
+    int ditemukan = 0;
+
+    printf("\n=== HASIL PENCARIAN TUGAS: \"%s\" ===\n", kataKunci);
+    for (int i = 0; i < jumlahTugas; i++) {
+        if (strstr(semuaTugas[i].judul, kataKunci) != NULL) {
+            const char *labelPrioritas;
+            if (semuaTugas[i].skor >= 8) {
+                labelPrioritas = "Prioritas Utama";
+            } else if (semuaTugas[i].skor >= 5) {
+                labelPrioritas = "Sedang";
+            } else {
+                labelPrioritas = "Santai";
+            }
+
+            printf("%d. %s | Skor: %d (%s) | Kesulitan: %d | Deadline: %d hari\n",
+                   i + 1,
+                   semuaTugas[i].judul,
+                   semuaTugas[i].skor,
+                   labelPrioritas,
+                   semuaTugas[i].tingkatKesulitan,
+                   semuaTugas[i].dl);
+            ditemukan++;
+        }
+    }
+
+    if (ditemukan == 0) {
+        printf("Tidak ada tugas yang cocok dengan kata kunci \"%s\".\n", kataKunci);
+    } else {
+        printf("Total ditemukan: %d tugas.\n", ditemukan);
+    }
+}
