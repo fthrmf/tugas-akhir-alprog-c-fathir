@@ -464,3 +464,15 @@ void muatDataAwalTugas(struct Tugas semuaTugas[], int *jumlahTugas) {
         (*jumlahTugas)++;
     }
 }
+void muatAwalAlpro(struct Materi arr[], int *jumlah) {
+    struct Materi awal[2] = {
+        {"Array dan Struct di C", 4, 2, 0},
+        {"Bubble Sort dan Searching", 3, 4, 0}
+    };
+
+    for (int i = 0; i < 2; i++) {
+        awal[i].skor = hitungSkor(awal[i].tingkatKesulitan, awal[i].sisaHariUjian);
+        arr[*jumlah] = awal[i];
+        (*jumlah)++;
+    }
+}
