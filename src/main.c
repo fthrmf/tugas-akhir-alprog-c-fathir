@@ -687,3 +687,35 @@ void tampilkanRekapPrioritas(struct Tugas semuaTugas[], int jumlahTugas) {
     printf("Prioritas Santai (<5) : %d tugas\n", jumlahSantai);
     printf("Deadline <= 2 hari    : %d tugas\n", jumlahMendesak);
 }
+void tampilkanRekapMateri(struct Materi arr[], int jumlah) {
+    int totalSkor = 0;
+    int jumlahUtama = 0;
+    int jumlahSedang = 0;
+    int jumlahSantai = 0;
+    int jumlahMendesak = 0;
+
+    for (int i = 0; i < jumlah; i++) {
+        totalSkor += arr[i].skor;
+
+        if (arr[i].skor >= 8) {
+            jumlahUtama++;
+        } else if (arr[i].skor >= 5) {
+            jumlahSedang++;
+        } else {
+            jumlahSantai++;
+        }
+
+        if (arr[i].sisaHariUjian <= 2) {
+            jumlahMendesak++;
+        }
+    }
+
+    double rataRataSkor = (jumlah > 0) ? (double)totalSkor / jumlah : 0.0;
+
+    printf("\n--- REKAP PRIORITAS BELAJAR ---\n");
+    printf("Rata-rata skor        : %.2f\n", rataRataSkor);
+    printf("Prioritas Utama (>=8) : %d materi\n", jumlahUtama);
+    printf("Prioritas Sedang (5-7): %d materi\n", jumlahSedang);
+    printf("Prioritas Santai (<5) : %d materi\n", jumlahSantai);
+    printf("Ujian <= 2 hari       : %d materi\n", jumlahMendesak);
+}
