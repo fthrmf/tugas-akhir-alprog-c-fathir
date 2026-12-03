@@ -719,3 +719,26 @@ void tampilkanRekapMateri(struct Materi arr[], int jumlah) {
     printf("Prioritas Santai (<5) : %d materi\n", jumlahSantai);
     printf("Ujian <= 2 hari       : %d materi\n", jumlahMendesak);
 }
+void tampilkanSemuaMateri(struct Materi arr[], int jumlah, const char *judulDaftar) {
+    printf("\n=== %s (%d materi) ===\n", judulDaftar, jumlah);
+    for (int i = 0; i < jumlah; i++) {
+        const char *labelPrioritas;
+        if (arr[i].skor >= 8) {
+            labelPrioritas = "Prioritas Utama";
+        } else if (arr[i].skor >= 5) {
+            labelPrioritas = "Sedang";
+        } else {
+            labelPrioritas = "Santai";
+        }
+
+        printf("%d. %s | Skor: %d (%s) | Kesulitan: %d | Sisa Hari: %d hari\n",
+               i + 1,
+               arr[i].topik,
+               arr[i].skor,
+               labelPrioritas,
+               arr[i].tingkatKesulitan,
+               arr[i].sisaHariUjian);
+    }
+
+    tampilkanRekapMateri(arr, jumlah);
+}
