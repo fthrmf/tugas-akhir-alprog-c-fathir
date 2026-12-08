@@ -25,9 +25,11 @@ void bersihkanBuffer(void);
 int tambahSatuTugas(struct Tugas semuaTugas[], int *jumlahTugas, int nomorUrut, int tingkatKesulitan, int dl);
 void tampilkanSemuaTugas(struct Tugas semuaTugas[], int jumlahTugas, const char *judulDaftar);
 void urutkanTugas(struct Tugas semuaTugas[], int jumlahTugas, int modeUrut);
+void cariTugas(struct Tugas semuaTugas[], int jumlahTugas, const char *kataKunci);
 int tambahSatuMateri(struct Materi arr[], int *jumlah, int nomorUrut, int tingkatKesulitan, int sisaHariUjian);
 void tampilkanSemuaMateri(struct Materi arr[], int jumlah, const char *judulDaftar);
 void urutkanMateri(struct Materi arr[], int jumlah, int modeUrut);
+void cariMateri(struct Materi arr[], int jumlah, const char *namaMatkul, const char *kataKunci);
 int hitungSkor(int tingkatKesulitan, int hari);
 void tampilkanRekapPrioritas(struct Tugas semuaTugas[], int jumlahTugas);
 void tampilkanRekapMateri(struct Materi arr[], int jumlah);
@@ -78,7 +80,7 @@ int main(void) {
 
                 do {
                     kembaliTugas = 0;
-                    printf("\n1) Menambahkan tugas\n2) Mengerjakan tugas-tugas\n0) Kembali ke menu utama\n");
+                    printf("\n1) Menambahkan tugas\n2) Mengerjakan tugas-tugas\n3) Cari tugas\n0) Kembali ke menu utama\n");
 
                     if (scanf("%d", &kam) != 1) {
                         bersihkanBuffer();
@@ -219,6 +221,39 @@ int main(void) {
                                     }
                                 }
                             }
+                        } else if (kam == 3) {
+                            if (jumlahTugas == 0) {
+                                printf("Belum ada tugas tersimpan untuk dicari.\n");
+                                kembaliTugas = 1;
+                            } else {
+                                char kataKunci[100];
+                                printf("Masukkan kata kunci judul tugas: ");
+                                if (scanf(" %99[^\n]", kataKunci) == 1) {
+                                    bersihkanBuffer();
+                                    cariTugas(semuaTugas, jumlahTugas, kataKunci);
+                                } else {
+                                    bersihkanBuffer();
+                                    printf("Kata kunci tidak valid.\n");
+                                }
+
+                                int respon;
+                                printf("\nKembali ke menu TUGAS? (1 = Ya, 0 = Kembali ke menu utama): ");
+                                if (scanf("%d", &respon) != 1) {
+                                    bersihkanBuffer();
+                                    printf("Harap masukkan angka! Kembali ke menu TUGAS.\n");
+                                    kembaliTugas = 1;
+                                } else {
+                                    bersihkanBuffer();
+                                    if (respon == 1) {
+                                        kembaliTugas = 1;
+                                    } else if (respon == 0) {
+                                        kembaliUtama = 1;
+                                    } else {
+                                        printf("Pilihan tidak valid. Kembali ke menu TUGAS.\n");
+                                        kembaliTugas = 1;
+                                    }
+                                }
+                            }
                         } else if (kam == 0) {
                             kembaliUtama = 1;
                         } else {
@@ -280,7 +315,7 @@ int main(void) {
 
                             do {
                                 kembaliMatkul = 0;
-                                printf("\n[%s]\n1) Menambahkan materi\n2) Belajar / mengulas materi\n0) Kembali ke pilih mata kuliah\n", namaMatkul);
+                                printf("\n[%s]\n1) Menambahkan materi\n2) Belajar / mengulas materi\n3) Cari materi\n0) Kembali ke pilih mata kuliah\n", namaMatkul);
 
                                 if (scanf("%d", &aksiBelajar) != 1) {
                                     bersihkanBuffer();
@@ -403,6 +438,39 @@ int main(void) {
                                         }
 
                                         if (kembaliMatkul == 0) {
+                                            int respon;
+                                            printf("\nKembali ke menu %s? (1 = Ya, 0 = Kembali ke pilih matkul): ", namaMatkul);
+                                            if (scanf("%d", &respon) != 1) {
+                                                bersihkanBuffer();
+                                                printf("Harap masukkan angka! Kembali ke menu %s.\n", namaMatkul);
+                                                kembaliMatkul = 1;
+                                            } else {
+                                                bersihkanBuffer();
+                                                if (respon == 1) {
+                                                    kembaliMatkul = 1;
+                                                } else if (respon == 0) {
+                                                    kembaliPilihMatkul = 1;
+                                                } else {
+                                                    printf("Pilihan tidak valid. Kembali ke menu %s.\n", namaMatkul);
+                                                    kembaliMatkul = 1;
+                                                }
+                                            }
+                                        }
+                                    } else if (aksiBelajar == 3) {
+                                        if (*jumlahAktif == 0) {
+                                            printf("Belum ada materi tersimpan untuk %s.\n", namaMatkul);
+                                            kembaliMatkul = 1;
+                                        } else {
+                                            char kataKunci[100];
+                                            printf("Masukkan kata kunci topik materi (%s): ", namaMatkul);
+                                            if (scanf(" %99[^\n]", kataKunci) == 1) {
+                                                bersihkanBuffer();
+                                                cariMateri(arrAktif, *jumlahAktif, namaMatkul, kataKunci);
+                                            } else {
+                                                bersihkanBuffer();
+                                                printf("Kata kunci tidak valid.\n");
+                                            }
+
                                             int respon;
                                             printf("\nKembali ke menu %s? (1 = Ya, 0 = Kembali ke pilih matkul): ", namaMatkul);
                                             if (scanf("%d", &respon) != 1) {
@@ -601,6 +669,38 @@ void urutkanTugas(struct Tugas semuaTugas[], int jumlahTugas, int modeUrut) {
         }
     }
 }
+void cariTugas(struct Tugas semuaTugas[], int jumlahTugas, const char *kataKunci) {
+    int ditemukan = 0;
+
+    printf("\n=== HASIL PENCARIAN TUGAS: \"%s\" ===\n", kataKunci);
+    for (int i = 0; i < jumlahTugas; i++) {
+        if (strstr(semuaTugas[i].judul, kataKunci) != NULL) {
+            const char *labelPrioritas;
+            if (semuaTugas[i].skor >= 8) {
+                labelPrioritas = "Prioritas Utama";
+            } else if (semuaTugas[i].skor >= 5) {
+                labelPrioritas = "Sedang";
+            } else {
+                labelPrioritas = "Santai";
+            }
+
+            printf("%d. %s | Skor: %d (%s) | Kesulitan: %d | Deadline: %d hari\n",
+                   i + 1,
+                   semuaTugas[i].judul,
+                   semuaTugas[i].skor,
+                   labelPrioritas,
+                   semuaTugas[i].tingkatKesulitan,
+                   semuaTugas[i].dl);
+            ditemukan++;
+        }
+    }
+
+    if (ditemukan == 0) {
+        printf("Tidak ada tugas yang cocok dengan kata kunci \"%s\".\n", kataKunci);
+    } else {
+        printf("Total ditemukan: %d tugas.\n", ditemukan);
+    }
+}
 int tambahSatuMateri(struct Materi arr[], int *jumlah, int nomorUrut, int tingkatKesulitan, int sisaHariUjian) {
     struct Materi baru;
 
@@ -621,6 +721,7 @@ int tambahSatuMateri(struct Materi arr[], int *jumlah, int nomorUrut, int tingka
 
     return 1;
 }
+// sorting
 void urutkanMateri(struct Materi arr[], int jumlah, int modeUrut) {
     struct Materi temp;
 
@@ -648,6 +749,39 @@ void urutkanMateri(struct Materi arr[], int jumlah, int modeUrut) {
                 arr[j + 1] = temp;
             }
         }
+    }
+}
+// serching
+void cariMateri(struct Materi arr[], int jumlah, const char *namaMatkul, const char *kataKunci) {
+    int ditemukan = 0;
+
+    printf("\n=== HASIL PENCARIAN MATERI [%s]: \"%s\" ===\n", namaMatkul, kataKunci);
+    for (int i = 0; i < jumlah; i++) {
+        if (strstr(arr[i].topik, kataKunci) != NULL) {
+            const char *labelPrioritas;
+            if (arr[i].skor >= 8) {
+                labelPrioritas = "Prioritas Utama";
+            } else if (arr[i].skor >= 5) {
+                labelPrioritas = "Sedang";
+            } else {
+                labelPrioritas = "Santai";
+            }
+
+            printf("%d. %s | Skor: %d (%s) | Kesulitan: %d | Sisa Hari: %d hari\n",
+                   i + 1,
+                   arr[i].topik,
+                   arr[i].skor,
+                   labelPrioritas,
+                   arr[i].tingkatKesulitan,
+                   arr[i].sisaHariUjian);
+            ditemukan++;
+        }
+    }
+
+    if (ditemukan == 0) {
+        printf("Tidak ada materi %s yang cocok dengan kata kunci \"%s\".\n", namaMatkul, kataKunci);
+    } else {
+        printf("Total ditemukan: %d materi.\n", ditemukan);
     }
 }
 int hitungSkor(int tingkatKesulitan, int hari) {
@@ -741,36 +875,4 @@ void tampilkanSemuaMateri(struct Materi arr[], int jumlah, const char *judulDaft
     }
 
     tampilkanRekapMateri(arr, jumlah);
-}
-void cariTugas(struct Tugas semuaTugas[], int jumlahTugas, const char *kataKunci) {
-    int ditemukan = 0;
-
-    printf("\n=== HASIL PENCARIAN TUGAS: \"%s\" ===\n", kataKunci);
-    for (int i = 0; i < jumlahTugas; i++) {
-        if (strstr(semuaTugas[i].judul, kataKunci) != NULL) {
-            const char *labelPrioritas;
-            if (semuaTugas[i].skor >= 8) {
-                labelPrioritas = "Prioritas Utama";
-            } else if (semuaTugas[i].skor >= 5) {
-                labelPrioritas = "Sedang";
-            } else {
-                labelPrioritas = "Santai";
-            }
-
-            printf("%d. %s | Skor: %d (%s) | Kesulitan: %d | Deadline: %d hari\n",
-                   i + 1,
-                   semuaTugas[i].judul,
-                   semuaTugas[i].skor,
-                   labelPrioritas,
-                   semuaTugas[i].tingkatKesulitan,
-                   semuaTugas[i].dl);
-            ditemukan++;
-        }
-    }
-
-    if (ditemukan == 0) {
-        printf("Tidak ada tugas yang cocok dengan kata kunci \"%s\".\n", kataKunci);
-    } else {
-        printf("Total ditemukan: %d tugas.\n", ditemukan);
-    }
 }
