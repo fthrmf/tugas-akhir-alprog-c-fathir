@@ -22,7 +22,7 @@
 - **Perubahan:** Draf laporan mulai disusun sesuai ketentuan tugas
 
 ## Tahap 4
-- **Tanggal:** 18 Desember
+- **Tanggal:** 8 Desember
 - **Pekerjaan:** Merapikan berkas dokumentasi dan melakukan *push* ke GitHub
 - **Kendala:** Terlalu asyik mengerjakan hingga hampir lupa melakukan *push* pembaruan
 - **Keputusan:** Melakukan *push* ke GitHub setelah diingatkan teman
