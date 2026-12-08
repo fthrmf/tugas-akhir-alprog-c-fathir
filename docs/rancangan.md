@@ -2,6 +2,10 @@
 
 ## 1. Pseudocode
 
+# Rancangan Program: Prioritas Tugas dan Belajar
+
+## 1. Pseudocode
+
 ```text
 PROGRAM PrioritasTugasDanBelajar
 
@@ -288,9 +292,6 @@ ALGORITMA UTAMA:
     AKHIR JIKA
   SAMPAI kembaliUtama = 1
 SELESAI
-
-```
-
 ---
 
 ## 2. Rancangan Struct dan Data
