@@ -1,7 +1,7 @@
 
 
 ## 1. Konteks dan Pengguna
-Program ini ditujukan bagi mahasiswa yang mengelola banyak tugas kuliah sekaligus materi belajar untuk berbagai mata kuliah di tengah jadwal akademik yang padat. Pengguna membutuhkan cara cepat untuk menentukan mana tugas atau topik belajar yang paling mendesak dan sulit agar tidak menumpuk menjelang tenggat waktu atau ujian[cite: 14].
+Program ini ditujukan bagi mahasiswa yang mengelola banyak tugas kuliah sekaligus materi belajar untuk berbagai mata kuliah di tengah jadwal akademik yang padat. Pengguna membutuhkan cara cepat untuk menentukan mana tugas atau topik belajar yang paling mendesak dan sulit agar tidak menumpuk menjelang tenggat waktu atau ujian
 
 ## 2. Masalah dan Cara Saat Ini
 Mahasiswa sering kesulitan menentukan urutan pengerjaan tugas dan belajar karena tenggat waktu (*deadline*) maupun tingkat kesulitan antar-tugas dan mata kuliah sering bercampur. Selama ini pengelolaan dilakukan secara manual lewat ingatan atau catatan acak, sehingga tugas dengan skor urgensi tinggi kadang terlewat dan materi sulit baru dipelajari mendekati hari ujian
