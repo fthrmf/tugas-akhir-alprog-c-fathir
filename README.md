@@ -1,5 +1,5 @@
 # tugas-akhir-alprog-c-fathir
-Berikut draf `README.md` untuk proyek **Sistem Prioritas Tugas dan Belajar Berbasis Terminal** yang disusun berdasarkan gaya `README.md` acuan dan disesuaikan dengan kode program `main (1).c`, disajikan langsung sebagai teks siap salin ke VS Code.
+
 
 ```markdown
 # Sistem Prioritas Tugas dan Belajar Berbasis Terminal
