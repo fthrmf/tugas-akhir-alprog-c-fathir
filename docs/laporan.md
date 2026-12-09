@@ -1,6 +1,6 @@
 LAPORAN AKHIR TUGAS BESAR INDIVIDU
 SISTEM PRIORITAS TUGAS DAN BELAJAR BERBASIS TERMINAL
-Disusun oleh: Denis Dwi Fratama
+Disusun oleh: fathir muhammad fauzi
 Program Studi Mekatronika dan Kecerdasan Buatan
 Mata Kuliah Algoritma dan Pemrograman C - Universitas Pendidikan Indonesia Kampus Purwakarta
 
