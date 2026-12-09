@@ -1,76 +1,106 @@
-# LAPORAN AKHIR TUGAS BESAR INDIVIDU
-## SISTEM PRIORITAS TUGAS DAN BELAJAR BERBASIS TERMINAL
-**Mata Kuliah Algoritma dan Pemrograman C**
+LAPORAN AKHIR TUGAS BESAR INDIVIDU
+SISTEM PRIORITAS TUGAS DAN BELAJAR BERBASIS TERMINAL
+Disusun oleh: Denis Dwi Fratama
+Program Studi Mekatronika dan Kecerdasan Buatan
+Mata Kuliah Algoritma dan Pemrograman C - Universitas Pendidikan Indonesia Kampus Purwakarta
 
----
+BAB I. PENDAHULUAN DAN ANALISIS MASALAH
+1.1 Latar Belakang dan Bukti Pemahaman Pengguna (Empathize)
+Mahasiswa yang menjalani perkuliahan dengan beberapa mata kuliah secara bersamaan
+sering menghadapi kesulitan menentukan urutan pengerjaan tugas dan bahan belajar yang paling
+mendesak. Berdasarkan pengalaman pribadi serta pengamatan singkat terhadap sesama mahasiswa,
+tugas atau materi dengan tenggat waktu dekat sering terlambat dikerjakan karena tidak ada
+penilaian prioritas yang terstruktur, sementara topik yang sulit sering tertunda.
 
-## BAB I. PENDAHULUAN DAN ANALISIS MASALAH
+Kondisi tersebut menimbulkan dua risiko utama: tenggat tugas terlewat atau persiapan ujian
+menjadi terburu-buru karena materi menumpuk. Untuk menjawab masalah ini, saya merancang
+aplikasi berbasis terminal menggunakan bahasa C yang membantu pengguna mencatat tugas dan
+materi belajar, menghitung skor prioritas, mengurutkan item berdasarkan kriteria tertentu,
+serta mencari tugas atau materi dengan cepat.
 
-### 1.1 Latar Belakang dan Bukti Pemahaman Pengguna (Empathize)
-Mahasiswa sering menghadapi tumpukan tugas kuliah dan materi ujian yang datang bersamaan dari berbagai mata kuliah. Tanpa sistem penilaian prioritas yang jelas, pekerjaan atau topik belajar dengan tingkat kesulitan tinggi dan tenggat waktu yang semakin dekat mudah tertunda, sementara pekerjaan yang lebih ringan justru dikerjakan terlebih dahulu[cite: 12].
+1.2 Tujuan dan Batasan Sistem
+Program ini dibangun untuk memenuhi capaian pembelajaran mata kuliah Algoritma dan
+Pemrograman C dengan batasan teknis sebagai berikut:
+- Menggunakan tipe data bentukan struct Tugas dan struct Materi serta larik statis
+  berkapasitas maksimal 20 elemen per daftar tanpa menggunakan typedef maupun makro #define.
+- Mengelola 5 mata kuliah pada menu belajar (Alpro, Mattek, PAI, PP, dan Ranglis) serta
+  satu daftar tugas gabungan.
+- Menghitung skor prioritas dengan rumus skor = tingkatKesulitan + (7 - hari) dan
+  mengelompokkan prioritas menjadi Prioritas Utama (skor >= 8), Sedang (skor 5-7),
+  dan Santai (skor < 5).
+- Menerapkan algoritma Bubble Sort untuk pengurutan dan Linear Search berbasis strstr()
+  untuk pencarian yang ditulis secara mandiri.
 
-Berdasarkan pengalaman pribadi serta pengamatan terhadap aktivitas belajar sehari-hari, kebutuhan utama mahasiswa bukan sekadar mencatat daftar tugas dan materi, melainkan mengetahui mana yang paling mendesak dan sulit untuk diprioritaskan terlebih dahulu, serta memisahkan catatan materi belajar per mata kuliah agar tidak tercampur. Untuk menjawab kebutuhan tersebut, dirancang aplikasi berbasis terminal menggunakan bahasa C yang membantu pengguna mengelola prioritas tugas, mengatur materi belajar pada lima mata kuliah, mengurutkan item berdasarkan prioritas atau tenggat waktu, mencari data tertentu, serta melihat rekapitulasi prioritas[cite: 12].
+BAB II. RANCANGAN STRUKTUR DATA DAN ALGORITMA
+2.1 Struktur Data dan Pembagian Fungsi
+Setiap catatan tugas direpresentasikan ke dalam struct Tugas yang memuat empat atribut:
+judul[100], tingkatKesulitan, dl, dan skor. Setiap catatan materi direpresentasikan ke dalam
+struct Materi yang memuat empat atribut: topik[100], tingkatKesulitan, sisaHariUjian, dan
+skor. Seluruh data disimpan dalam larik statis berkapasitas 20 elemen dengan penghitung
+jumlah masing-masing.
 
-### 1.2 Tujuan dan Batasan Sistem
-Program ini dibangun untuk memenuhi capaian pembelajaran mata kuliah Algoritma dan Pemrograman C dengan ketentuan dan batasan teknis sebagai berikut:
-* Menggunakan tipe data bentukan `struct Tugas` dan `struct Materi` serta larik statis berkapasitas maksimal `20` data per daftar atau mata kuliah tanpa menggunakan `typedef` maupun `#define`
-* Menghitung skor prioritas menggunakan rumus `skor = tingkatKesulitan + (7 - hari)` dan mengelompokkan label prioritas menjadi **Prioritas Utama** (`skor >= 8`), **Sedang** (`skor 5` sampai `7`), dan **Santai** (`skor < 5`), dilengkapi rekapitulasi rata-rata skor dan jumlah data mendesak (`hari <= 2`)
-* Menyediakan menu **TUGAS** dan menu **BELAJAR** dengan lima mata kuliah terpisah (**Alpro**, **Mattek**, **PAI**, **PP**, dan **Ranglis**) masing-masing menggunakan larik terpisah
-* Menerapkan algoritma pengurutan **Bubble Sort** dan algoritma pencarian **Linear Search** yang disusun secara mandiri menggunakan percabangan dan perulangan
-* Menerapkan validasi masukan angka dan fungsi `bersihkanBuffer` berbasis `getchar()` agar masukan non-angka tidak memicu perulangan tak terbatas[cite: 12]
+struct Tugas {
+    char judul[100];
+    int tingkatKesulitan;
+    int dl;
+    int skor;
+};
 
----
+struct Materi {
+    char topik[100];
+    int tingkatKesulitan;
+    int sisaHariUjian;
+    int skor;
+};
 
-## BAB II. RANCANGAN STRUKTUR DATA DAN ALGORITMA
+Alur kerja program dipecah ke dalam fungsi-fungsi mandiri di luar main() beserta prototipe
+di bagian atas berkas: muatDataAwalTugas, muatAwalAlpro, muatAwalMattek, muatAwalPai,
+muatAwalPp, muatAwalRanglis, bersihkanBuffer, hitungSkor, tambahSatuTugas,
+tampilkanSemuaTugas, urutkanTugas, cariTugas, tambahSatuMateri, tampilkanSemuaMateri,
+urutkanMateri, cariMateri, tampilkanRekapPrioritas, dan tampilkanRekapMateri.
 
-### 2.1 Struktur Data dan Pembagian Fungsi
-Data tugas direpresentasikan dalam `struct Tugas` yang memuat empat atribut: `judul[100]`, `tingkatKesulitan`, `dl`, dan `skor`[cite: 12]. Data materi belajar direpresentasikan dalam `struct Materi` yang memuat empat atribut: `topik[100]`, `tingkatKesulitan`, `sisaHariUjian`, dan `skor`[cite: 12].
+2.2 Algoritma Bubble Sort dan Linear Search
+Pada fungsi urutkanTugas dan urutkanMateri, algoritma Bubble Sort menggunakan perulangan
+bersarang untuk membandingkan pasangan elemen bersebelahan lalu menukarnya sesuai mode
+yang dipilih pengguna: mode 1 (skor besar ke kecil), mode 2 (tingkat kesulitan besar ke
+kecil), atau mode 3 (deadline/sisa hari kecil ke besar).
 
-Di dalam `main()`, disediakan satu larik `struct Tugas semuaTugas[20]` (dengan `jumlahTugas`) serta lima larik terpisah untuk tiap mata kuliah: `materiAlpro[20]`, `materiMattek[20]`, `materiPai[20]`, `materiPp[20]`, dan `materiRanglis[20]` beserta penghitung jumlah masing-masing[cite: 12].
+Pada fungsi cariTugas dan cariMateri, algoritma Linear Search menelusuri elemen larik
+secara berurutan dari indeks ke-0 hingga jumlah - 1 menggunakan pencocokan substring
+strstr(...) != NULL, lalu menampilkan item yang cocok beserta label prioritas dan total
+hasil temuannya.
 
-Seluruh proses dipecah ke dalam fungsi-fungsi terpisah dengan prototipe fungsi di bagian atas dan `main()` ditempatkan di bagian paling atas sebelum definisi fungsi-fungsi pendukungnya:
-* **Pemuatan data awal:** `muatDataAwalTugas`, `muatAwalAlpro`, `muatAwalMattek`, `muatAwalPai`, `muatAwalPp`, dan `muatAwalRanglis`
-* **Utilitas dan perhitungan:** `hitungSkor` dan `bersihkanBuffer`
-* **Operasi tugas:** `tambahSatuTugas`, `tampilkanSemuaTugas`, `urutkanTugas`, `cariTugasLinear`, `cariDanTampilkanTugas`, dan `tampilkanRekapPrioritas`
-* **Operasi materi per mata kuliah:** `tambahSatuMateri`, `tampilkanSemuaMateri`, `urutkanMateri`, `cariMateriLinear`, `cariDanTampilkanMateri`, dan `tampilkanRekapMateri`[cite: 12]
-
-### 2.2 Algoritma Bubble Sort dan Linear Search
-Pada fungsi `urutkanTugas` dan `urutkanMateri`, algoritma **Bubble Sort** membandingkan pasangan elemen yang bersebelahan (`j` dan `j + 1`) dan menukarnya jika tidak sesuai urutan yang dipilih pengguna[cite: 12]:
-1. Mode `1` (**Skor besar ke kecil**): menukar jika skor elemen `j` lebih kecil dari elemen `j + 1`.
-2. Mode `2` (**Tingkat kesulitan besar ke kecil**): menukar jika tingkat kesulitan elemen `j` lebih kecil dari elemen `j + 1`.
-3. Mode `3` (**Deadline / sisa hari kecil ke besar**): menukar jika hari elemen `j` lebih besar dari elemen `j + 1` sehingga tenggat terdekat tampil di awal.
-
-Pada fungsi `cariTugasLinear` / `cariDanTampilkanTugas` dan `cariMateriLinear` / `cariDanTampilkanMateri`, algoritma **Linear Search** menelusuri elemen larik secara berurutan dari indeks `0` hingga `jumlah - 1` dan memeriksa kecocokan kata kunci menggunakan `strstr()` untuk menampilkan seluruh item yang relevan beserta jumlah kecocokannya[cite: 12].
-
----
-
-## BAB III. IMPLEMENTASI DAN RINGKASAN PENGUJIAN
-
-Seluruh kode sumber ditulis dalam bahasa C dan dikompilasi menggunakan GCC (MinGW) melalui terminal pada Visual Studio Code[cite: 12]. Untuk mencegah sisa karakter di *input buffer* (`stdin`) mengganggu pembacaan berikutnya setelah `scanf()`, fungsi `bersihkanBuffer()` membaca karakter menggunakan `getchar()` sampai menemukan karakter baris baru (`'\n'`) atau `EOF`, dipadukan dengan pemeriksaan nilai balik `scanf("%d", ...) != 1` serta pengecekan rentang nilai input[cite: 12].
+BAB III. IMPLEMENTASI DAN RINGKASAN PENGUJIAN
+Seluruh kode sumber diimplementasikan pada berkas main.c dan dikompilasi menggunakan GCC di
+Visual Studio Code. Untuk mencegah kesalahan pembacaan antrean masukan terminal (stdin buffer)
+setelah perintah scanf, program menggunakan fungsi bersihkanBuffer() berbasis getchar()
+pada setiap tahap pembacaan input serta validasi angka, rentang tingkat kesulitan (1-5), dan
+hari (>= 0) agar program tetap aman saat menerima masukan tidak valid.
 
 Tabel 1. Ringkasan Hasil Pengujian Fungsional Program
+No. | Aspek yang Diuji             | Ringkasan Hasil Pengujian                                 | Status
+1   | Pemuatan Data Awal & Rekap   | Data awal tugas (5 item) dan materi 5 mata kuliah tampil  | Berhasil
+    |                              | beserta rata-rata skor, kategori prioritas, dan jumlah   |
+    |                              | item mendesak (<= 2 hari).                                |
+2   | Tambah Data & Batas Kapasitas| Penambahan tugas dan materi baru tersimpan sesuai batas  | Berhasil
+    |                              | maksimal 20 elemen per daftar dengan pesan saat penuh.   |
+3   | Pengurutan Bubble Sort       | Urutan tugas dan materi berubah sesuai mode 1, 2, atau 3 | Berhasil
+    |                              | dan ditampilkan kembali beserta rekap prioritas.         |
+4   | Pencarian Linear Search      | Pencarian kata kunci pada tugas maupun materi mata       | Berhasil
+    |                              | kuliah menampilkan item yang cocok atau pesan kosong jika |
+    |                              | tidak ditemukan.                                         |
+5   | Validasi Masukan Salah       | Input huruf, angka negatif, atau kesulitan di luar 1-5   | Berhasil
+    |                              | ditolak dengan aman tanpa perulangan tak terbatas.       |
 
-| No. | Aspek yang Diuji | Ringkasan Hasil Pengujian | Status |
-| --- | --- | --- | --- |
-| 1 | Muat Data Awal & Tambah Tugas | 5 data awal tugas tampil lengkap dengan skor, label prioritas, dan rekap; penambahan tugas baru tersimpan dengan perhitungan skor akurat | Berhasil |
-| 2 | Menu BELAJAR & 5 Larik Mata Kuliah | Kelima mata kuliah (Alpro, Mattek, PAI, PP, Ranglis) berjalan dengan larik terpisah dan penambahan materi hanya memengaruhi mata kuliah aktif | Berhasil |
-| 3 | Pengurutan Bubble Sort | Urutan tugas dan materi berubah sesuai mode skor, tingkat kesulitan, atau sisa hari/deadline yang dipilih, disertai tampilan rekap | Berhasil |
-| 4 | Pencarian Linear Search | Kata kunci yang cocok menampilkan detail item dan total kecocokan, sedangkan kata kunci yang tidak ada menampilkan pesan tidak ditemukan | Berhasil |
-| 5 | Validasi Masukan & Kapasitas 20 Data | Masukan huruf, nilai di luar rentang, dan penambahan saat kapasitas mencapai 20 ditolak dengan aman tanpa perulangan tak terbatas | Berhasil |[cite: 12]
-
----
-
-## BAB IV. BATASAN PROGRAM DAN SARAN PENGEMBANGAN
-
-Program yang telah dikembangkan memiliki beberapa batasan sebagai berikut:
-1. **Deadline atau Sisa Hari Tidak Berubah Otomatis Saat Berganti Hari:** Nilai `dl` pada tugas dan `sisaHariUjian` pada materi bersifat statis sejak diinput atau dimuat di awal, sehingga tidak berkurang otomatis ketika berganti hari kecuali pengguna menyesuaikan input atau mengurutkan ulang sesuai kondisi terkini.
-2. **Belum Mendukung Fitur Merangkum dan Membuatkan Soal:** Program berfokus pada pengelolaan prioritas, perhitungan skor, pengurutan, pencarian, dan rekapitulasi tugas serta materi belajar, sehingga belum menyediakan fitur pembuatan rangkuman materi maupun pembuatan soal latihan.
-3. **Penyimpanan Sementara di Memori (*Volatile Memory*):** Seluruh data tugas dan materi lima mata kuliah disimpan di memori selama program berjalan, sehingga data baru akan kembali ke kondisi awal saat program ditutup.
-4. **Kapasitas Statis Maksimal 20 Data per Daftar atau Mata Kuliah:** Setiap larik menggunakan ukuran statis `20` elemen tanpa `typedef` maupun `#define`, sehingga tidak dapat menampung lebih dari 20 item per daftar atau mata kuliah.
-5. **Rumus Skor Sederhana (`7 - hari`):** Perhitungan skor menggunakan `tingkatKesulitan + (7 - hari)` yang bergantung pada skala kesulitan `1–5` dan menghasilkan pengurang negatif jika sisa hari lebih besar dari `7`.
-6. **Pencarian Bersifat *Case-Sensitive* dan Belum Ada Fitur Ubah/Hapus Item:** Pencarian *Linear Search* membedakan huruf kapital dan huruf kecil (*case-sensitive*), serta belum tersedia fitur mengedit atau menghapus item yang sudah tersimpan[cite: 12].
-
-### Saran Pengembangan Berikutnya
-* Menambahkan penyimpanan ke berkas (`fopen`, `fprintf`, `fscanf`) agar data tugas dan materi tersimpan permanen
-* Menambahkan fitur ubah/hapus data serta perhitungan selisih hari berbasis tanggal kalender atau waktu sistem
-* Mengembangkan modul tambahan bila di kemudian hari ingin menambahkan fitur rangkuman materi atau bank soal latihan
+BAB IV. BATASAN PROGRAM DAN SARAN PENGEMBANGAN
+Program yang telah dikembangkan memiliki beberapa batasan yang dapat menjadi acuan
+perbaikan pada pengembangan berikutnya:
+1. Penyimpanan Sementara (Volatile Memory): Seluruh data tugas dan materi masih disimpan di
+   memori RAM sehingga perubahan data baru akan hilang saat program ditutup. Pengembangan
+   selanjutnya dapat menambahkan operasi berkas (fopen, fprintf, fscanf) agar data tersimpan
+   permanen.
+2. Tenggat Statis dan Rumus Skor Sederhana: Nilai deadline dan sisa hari tidak berkurang
+   otomatis saat berganti hari, dan rumus skor belum memperhitungkan bobot tambahan.
+3. Pencarian Bersifat Case-Sensitive dan Belum Ada Fitur Edit/Hapus: Pencarian dengan
+   strstr() membedakan huruf besar dan kecil, serta program belum memiliki fitur mengubah
+   atau menghapus item yang sudah tersimpan
