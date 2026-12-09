@@ -95,4 +95,4 @@ gcc main.c -o prioritas_tugas
 
 ## Video Presentasi
 
-* **Tautan Video Presentasi (Maksimal 3 Menit):** `https://drive.google.com/drive/folders/1lPUqqzk9VGCMaw-c8qrbTJqbXKU6zzRW?usp=sharing`
+* **Tautan Video Presentasi (Maksimal 3 Menit):** https://drive.google.com/drive/folders/1lPUqqzk9VGCMaw-c8qrbTJqbXKU6zzRW?usp=sharing
