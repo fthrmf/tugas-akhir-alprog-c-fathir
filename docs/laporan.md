@@ -78,6 +78,7 @@ pada setiap tahap pembacaan input serta validasi angka, rentang tingkat kesulita
 hari (>= 0) agar program tetap aman saat menerima masukan tidak valid.
 
 Tabel 1. Ringkasan Hasil Pengujian Fungsional Program
+```
 No. | Aspek yang Diuji             | Ringkasan Hasil Pengujian                                 | Status
 1   | Pemuatan Data Awal & Rekap   | Data awal tugas (5 item) dan materi 5 mata kuliah tampil  | Berhasil
     |                              | beserta rata-rata skor, kategori prioritas, dan jumlah   |
@@ -91,7 +92,7 @@ No. | Aspek yang Diuji             | Ringkasan Hasil Pengujian                  
     |                              | tidak ditemukan.                                         |
 5   | Validasi Masukan Salah       | Input huruf, angka negatif, atau kesulitan di luar 1-5   | Berhasil
     |                              | ditolak dengan aman tanpa perulangan tak terbatas.       |
-
+```
 BAB IV. BATASAN PROGRAM DAN SARAN PENGEMBANGAN
 Program yang telah dikembangkan memiliki beberapa batasan yang dapat menjadi acuan
 perbaikan pada pengembangan berikutnya:

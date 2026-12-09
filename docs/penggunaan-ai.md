@@ -1,30 +1,23 @@
 # PERNYATAAN PENGGUNAAN KECERDASAN BUATAN (AI)
-# SISTEM PRIORITAS TUGAS DAN BELAJAR BERBASIS TERMINAL
-# Mata Kuliah Algoritma dan Pemrograman C
+## SISTEM PRIORITAS TUGAS DAN BELAJAR BERBASIS TERMINAL
 
-## 4.1 Pernyataan Penggunaan AI
-Sebagai bentuk kejujuran akademik dalam penyusunan tugas akhir mata kuliah Algoritma dan
-Pemrograman C, saya menyampaikan pernyataan penggunaan alat bantu kecerdasan buatan (AI)
-sebagai berikut:
-"Saya menggunakan AI dalam tugas ini. Bantuan yang saya peroleh adalah brainstorming ide
-pengembangan alur prioritas tugas dan belajar, peninjauan logika pembersihan buffer input
-menggunakan fungsi getchar pada bahasa C, serta bantuan revisi struktur kode dan dokumen;
-bagian yang terpengaruh adalah alur menu dan fungsi pemrosesan pada kode program serta
-kelengkapan dokumentasi pendukung; kontribusi saya adalah menentukan kebutuhan prioritas
-tugas dan mata kuliah (Alpro, Mattek, PAI, PP, Ranglis), menetapkan aturan perhitungan skor
-dan kategori prioritas, menyusun array terpisah per mata kuliah tanpa typedef maupun
-#define, menerapkan Bubble Sort dan Linear Search, memperbaiki serta menyusun ulang
-kode di Visual Studio Code, dan menjalankan skenario pengujian; dan cara saya memeriksa
-hasilnya adalah dengan mengompilasi ulang kode menggunakan GCC di terminal serta menguji
-langsung setiap menu dan revisi dengan berbagai skenario masukan valid maupun tidak valid."
+Disusun oleh: fathir muhammad fauzi
+Program Studi Mekatronika dan Kecerdasan Buatan  
+Mata Kuliah Algoritma dan Pemrograman C - Universitas Pendidikan Indonesia Kampus Purwakarta
 
-## 4.2 Ringkasan Tiga Interaksi Paling Berpengaruh
-Selama proses pengembangan program dan penyusunan dokumen, terdapat tiga interaksi utama
-dengan AI yang paling berpengaruh terhadap hasil pengerjaan sebagaimana dirangkum pada Tabel 1.
+---
 
-### Tabel 1. Ringkasan Interaksi Penggunaan AI dan Pemeriksaan Hasil
-No. | Topik Interaksi & Bantuan AI | Keputusan & Penyesuaian Mandiri | Cara Pemeriksaan Hasil
---- | --- | --- | ---
-1 | Brainstorming Ide dan Alur Fitur: Mendiskusikan pembagian menu TUGAS dan BELAJAR, alur pemilihan mata kuliah sebelum menambah atau mengulas materi, aturan skor prioritas, serta penambahan pengurutan dan pencarian. | Saya menetapkan penggunaan 5 mata kuliah (Alpro, Mattek, PAI, PP, Ranglis) dengan array terpisah berkapasitas 20, memilih Bubble Sort dan Linear Search, serta menjaga aturan tanpa typedef dan tanpa #define. | Menelusuri alur setiap menu dan sub-menu serta menguji penambahan, pengurutan, pencarian, dan rekap prioritas langsung di terminal.
-2 | Fungsi getchar dan Validasi Input Angka: Mendiskusikan cara membersihkan sisa karakter di buffer input menggunakan perulangan getchar sampai '\n' atau EOF agar input non-angka tidak menyebabkan perulangan tak terbatas. | Saya menerapkan pemeriksaan scanf dan fungsi bersihkanBuffer pada pembacaan input angka, menyesuaikan pesan kesalahan dan opsi kembali (1/0), serta menangani kasus bentrok saat kompilasi ulang program. | Mengompilasi ulang menggunakan GCC di terminal VS Code dan menguji masukan huruf, angka di luar rentang, serta pengulangan menu.
-3 | Revisi Kode dan Dokumentasi: Meminta revisi perapihan fungsi terpisah dengan main di bagian atas dan prototipe fungsi di atasnya, pembersihan nama fungsi dari kata "contoh", serta penyusunan pseudocode dan dokumen pengujian. | Saya menyesuaikan penamaan dan urutan fungsi sesuai alur pemakaian, melengkapi definisi fungsi yang sempat terlewat saat menggabungkan potongan kode, dan menyelaraskan isi dokumen dengan hasil uji. | Mengompilasi ulang dengan GCC untuk memastikan tidak ada galat sintaksis maupun undefined reference, lalu menjalankan skenario uji di terminal.[cite: 13]
+### 4.1 Pernyataan Penggunaan AI
+Sebagai bentuk kejujuran akademik dalam penyusunan tugas akhir mata kuliah Algoritma dan Pemrograman C, saya menyampaikan pernyataan penggunaan alat bantu kecerdasan buatan (AI) sebagai berikut:
+
+"Saya menggunakan AI dalam tugas ini. Bantuan yang saya peroleh adalah **membantu mempelajari materi** (seperti alur *Bubble Sort*, *Linear Search* berbasis `strstr()`, serta pembersihan *buffer* masukan dengan `getchar()`), **brainstorming ide** (merancang struktur menu tugas dan lima mata kuliah serta rumus skor prioritas), **membereskan eror** (memperbaiki masalah *buffer* masukan, menyelaraskan prototipe fungsi, dan menghubungkan fitur pencarian ke menu), serta **memberi revisi** (merapikan dokumentasi, menyelaraskan laporan dengan kode program, dan memperbaiki format tabel); bagian yang terpengaruh adalah tata letak dokumen pendukung, penanganan validasi masukan, dan kelengkapan fitur pencarian pada `main.c`; kontribusi saya adalah menentukan masalah nyata berdasarkan pengalaman kuliah, menetapkan aturan pengelompokan prioritas dan batas kapasitas larik statis tanpa `typedef` maupun `#define`, menulis serta menyesuaikan kode sumber di Visual Studio Code, dan menjalankan pengujian program; dan cara saya memeriksa hasilnya adalah dengan mengompilasi ulang kode menggunakan GCC di terminal serta menguji langsung setiap menu dengan berbagai skenario masukan valid maupun tidak valid."
+
+---
+
+### 4.2 Ringkasan Interaksi Paling Berpengaruh
+
+| No. | Peran AI & Topik Interaksi | Keputusan & Penyesuaian Mandiri | Cara Pemeriksaan Hasil |
+| --- | --- | --- | --- |
+| 1 | **Brainstorming Ide & Mempelajari Materi:** Mendiskusikan rancangan alur menu tugas dan lima mata kuliah (`Alpro`, `Mattek`, `PAI`, `PP`, `Ranglis`), rumus skor prioritas, serta logika *Bubble Sort* dan *Linear Search* (`strstr()`). | Menetapkan aturan tanpa `typedef` dan `#define`, membatasi kapasitas larik statis maksimal 20 elemen per daftar, serta menyesuaikan penamaan fungsi dan variabel agar sesuai gaya penulisan sendiri. | Memeriksa alur setiap fungsi terhadap batasan tugas dan menguji langsung menu tugas serta belajar di terminal. |
+| 2 | **Membereskan Eror:** Menelusuri gangguan pembacaan masukan terminal setelah `scanf`, melengkapi prototipe fungsi yang belum terdaftar, dan menghubungkan fungsi pencarian ke opsi menu di `main()`. | Menggunakan pembersihan *buffer* berbasis `getchar()` (`bersihkanBuffer()`), menjaga posisi `main()` tetap di atas, dan membedakan fungsi tampilan daftar (`tampilkanSemuaMateri`) dari fungsi pencarian. | Mengompilasi ulang berkas `main.c` menggunakan GCC dan menguji masukan huruf, angka negatif, rentang nilai, serta kata kunci pencarian. |
+| 3 | **Memberi Revisi:** Merapikan berkas dokumentasi, menyelaraskan isi laporan akhir dengan kode `main.c`, dan memperbaiki format tabel agar terbaca di VS Code. | Meninjau ulang kesesuaian tiap bagian dengan kode program aktual serta menyusun tabel berformat baris tunggal yang kompatibel dengan *preview* Markdown di VS Code. | Membaca ulang seluruh dokumen dan membuka berkas di VS Code untuk memastikan teks serta tabel tampil rapi. |
