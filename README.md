@@ -5,7 +5,7 @@
 # Sistem Prioritas Tugas dan Belajar Berbasis Terminal
 
 **Tugas Akhir Individu — Mata Kuliah Algoritma dan Pemrograman C**  
-* **Nama:** Denis Dwi Fratama  
+* **Nama:** fathir muhammad fauzi  
 * **Program Studi:** Mekatronika dan Kecerdasan Buatan  
 * **Institusi:** Universitas Pendidikan Indonesia (UPI) Kampus Purwakarta  
 
